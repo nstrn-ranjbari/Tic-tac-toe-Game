@@ -1,75 +1,47 @@
-# React + TypeScript + Vite
+# بازی دوزی (Tic Tac Toe)
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+یک بازی کلاسیک **دوزی ۳×۳** ساخته شده با **React و TypeScript** که امکان بازی با هوش مصنوعی با سه سطح سختی مختلف را فراهم می‌کند: **آسان (Easy)**، **متوسط (Medium)** و **سخت (Hard)**.
 
-Currently, two official plugins are available:
+---
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## امکانات بازی
 
-## React Compiler
+- 🎮 بازی دوزی کلاسیک ۳×۳
+- 🤖 حریف هوش مصنوعی با سه سطح سختی:
+  - **Easy**: حرکات تصادفی
+  - **Medium**: ترکیبی از حرکات تصادفی و هوشمند
+  - **Hard**: الگوریتم Minimax (غیرقابل شکست)
+- 🔄 امکان ریست کردن بازی در هر زمان
+- 🧠 تشخیص خودکار برنده یا مساوی
+- ⚛️ استفاده از React Hooks (`useState`, `useEffect`)
+- 🧩 طراحی ساده و تمیز رابط کاربری
 
-The React Compiler is enabled on this template. See [this documentation](https://react.dev/learn/react-compiler) for more information.
+---
 
-Note: This will impact Vite dev & build performances.
+## توضیح سطح‌های سختی
 
-## Expanding the ESLint configuration
+- **Easy**  
+  هوش مصنوعی به صورت تصادفی یک خانه خالی را انتخاب می‌کند.
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- **Medium**  
+  ۵۰٪ حرکت تصادفی، ۵۰٪ حرکت بهینه با الگوریتم Minimax.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- **Hard**  
+  الگوریتم Minimax کامل؛ هوش مصنوعی همیشه بهترین حرکت ممکن را انجام می‌دهد.
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+---
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## تکنولوژی استفاده شده
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+- React
+- TypeScript
+- CSS
+- الگوریتم Minimax برای هوش مصنوعی
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
+---
 
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
-```
+## منطق بازی
+
+- تخته بازی به صورت یک آرایه دوبعدی نمایش داده می‌شود:
+  ```ts
+  Player[][]
