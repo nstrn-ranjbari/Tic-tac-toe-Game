@@ -1,0 +1,175 @@
+/* پس‌زمینه کلی */
+body {
+    background: linear-gradient(135deg, #1d192d, #241b45, #2f2357);
+    background-size: 300% 300%;
+    animation: bgMove 10s ease infinite;
+    color: #ddd;
+    margin: 0;
+    font-family: "Segoe UI", sans-serif;
+  }
+  
+  @keyframes bgMove {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+  }
+  
+  /* کانتینر اصلی بازی */
+  #container {
+    max-width: 420px;
+    margin: 70px auto;
+    text-align: center;
+    padding: 0 10px;
+  }
+  
+  /* هدر */
+  h1 {
+    color: #cdb4ff;
+    text-shadow: 0 0 4px #7b2cbf60; /* کمتر نور */
+    letter-spacing: 2px;
+    margin-bottom: 20px;
+  }
+  
+  .game-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255,255,255,0.05); /* کمی شفاف تر */
+    padding: 12px;
+    border-radius: 10px;
+    backdrop-filter: blur(4px); /* کمتر blur */
+  }
+  
+  /* سلکت مود بازی */
+  select {
+    margin-left: 10px;
+    padding: 6px 10px;
+    background-color: rgba(137, 43, 226, 0.18); /* کمتر روشن */
+    border-radius: 6px;
+    border: 1px solid rgba(255,255,255,0.15);
+    color: #eee;
+    cursor: pointer;
+    transition: 0.2s;
+  }
+  
+  select:hover {
+    background-color: rgba(137, 43, 226, 0.28); /* کمتر نور */
+  }
+  
+  /* دکمه ریست */
+  .reset-btn {
+    padding: 8px 15px;
+    border-radius: 6px;
+    border: none;
+    background: linear-gradient(135deg, #7b2cbf, #4c1d95);
+    color: #eee;
+    cursor: pointer;
+    transition: 0.25s;
+  }
+  
+  .reset-btn:hover {
+    transform: scale(1.05);
+    background: linear-gradient(135deg, #9d4edd, #5a22b8);
+  }
+  
+  /* گرید اصلی بازی */
+  .game-body {
+    display: grid;
+    grid-template-rows: repeat(3, 110px);
+    gap: 8px;
+    margin-top: 20px;
+  }
+  
+  .board-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+  }
+  
+  /* سلول‌های بازی */
+  .cell {
+    border-radius: 10px;
+    background-color: rgba(255, 255, 255, 0.05); /* کمتر روشن */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2.6em;
+    cursor: pointer;
+    user-select: none;
+    transition: background 0.2s, transform 0.1s;
+  }
+  
+  .cell:hover {
+    background-color: rgba(255, 255, 255, 0.12); /* کمتر نور */
+  }
+  
+  /* انیمیشن ظاهرشدن X و O */
+  .cell span {
+    display: inline-block;
+    animation: pop 0.25s ease;
+  }
+  
+  @keyframes pop {
+    0% {transform: scale(0); opacity: 0;}
+    60% {transform: scale(1.2); opacity: 1;} /* کمتر بزرگ میشه */
+    100% {transform: scale(1);}
+  }
+  
+  /* رنگ‌های X و O با نور کمتر */
+  .cell .x { color: #ff4d6d; text-shadow: 0 0 4px #ff4d6d60; }
+  .cell .o { color: #4dabf7; text-shadow: 0 0 4px #4dabf760; }
+  
+  /* پیام برنده */
+  .winner-message {
+    margin-top: 20px;
+    font-size: 1.6em;
+    font-weight: bold;
+    color: #80ffdb;
+    text-shadow: 0 0 6px #38bdf870; /* کمتر درخشان */
+  }
+  /* استایل مدرن برای select */
+.mode-selector {
+  position: relative;
+  display: inline-block;
+}
+
+.mode-selector select {
+  appearance: none; /* حذف استایل پیش‌فرض مرورگر */
+  -webkit-appearance: none;
+  -moz-appearance: none;
+
+  padding: 8px 30px 8px 12px;
+  background-color: rgba(137, 43, 226, 0.18);
+  border: 1px solid rgba(255,255,255,0.15);
+  border-radius: 8px;
+  color: #eee;
+  cursor: pointer;
+  font-size: 1em;
+  transition: 0.2s;
+}
+
+.mode-selector select:hover {
+  background-color: rgba(137, 43, 226, 0.28);
+}
+
+/* فلش کوچک سفارشی */
+.mode-selector::after {
+  content: "▾";
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+  color: #eee;
+  font-size: 0.9em;
+}
+
+/* اضافه کردن focus زیبا */
+.mode-selector select:focus {
+  outline: none;
+  border-color: #9d4edd;
+  box-shadow: 0 0 6px #9d4edd60;
+}
+select *{
+  background-color: #2f2357;
+}
